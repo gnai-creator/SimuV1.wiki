@@ -1,97 +1,94 @@
-# SageAxiom-ARC-Solver Wiki
+# SimuV1 Wiki
 
-Welcome to the **SageAxiom-ARC-Solver** wiki! This repository documents the architecture, training pipeline, and evaluation strategies for solving the Abstraction and Reasoning Corpus (ARC) challenge using ensembles of transformer-inspired neural networks.
-
----
-
-## 🧰 Overview
-
-The project tackles ARC tasks using deep learning models that process symbolic image grids. It introduces two primary paradigms for ensembling:
-
-### 1. Homogeneous Ensemble (Cloning Strategy)
-
-* Trains multiple identical models ("clones") independently.
-* Each model uses the same architecture and hyperparameters (e.g., `SageAxiom`).
-* Useful for testing robustness and convergence stability.
-
-### 2. Heterogeneous Ensemble (Diversity Strategy)
-
-* Combines variations of the base model (`SageAxiomA` through `SageAxiomE`).
-* Each version disables or simplifies architectural components (e.g., attention, memory, rotation).
-* Encourages diverse inductive biases to improve ensemble generalization.
+Welcome to the official wiki for **SimuV1**, the cortex-inspired neural network engineered to conquer ARC-style abstract reasoning with the grace of a geometric deity and the patience of a caffeinated monk.
 
 ---
 
-## 🚀 Architecture Highlights
+## 🔷 Overview
 
-All models are built on the following building blocks:
+SimuV1 is a modular neural architecture inspired by biological vision systems. It specializes in learning and solving ARC (Abstraction and Reasoning Corpus) tasks by recognizing spatial patterns, symmetries, and color permutations with minimal supervision.
 
-* Positional encoding in 2D space
-* Learned input rotation (optional)
-* Transformer-inspired attention blocks
-* Memory-based contextualization (optional)
-* Deep convolutional decoder with output refinement
-
-See each `core_*.py` file for individual architectural differences.
+Rather than generalize across tasks, SimuV1 becomes a micro-expert for each. It resets, refocuses, and conquers.
 
 ---
 
-## ⚖️ Training and Debate Pipeline
+## 📦 Components
 
-* Each task is assigned a time budget.
-* For each model, training is skipped if a trained version exists.
-* Validation predictions are logged and plotted.
+### 1. **FractalBlock**
 
-### Conversational Debate Loop
+A multi-scale convolutional unit that allows deep local context encoding. Think of it as a cross between an inception module and a Tetris player.
 
-* An ensemble of models produces candidate predictions.
-* A loop is run until a majority prediction is reached.
-* Final outputs are saved with vote histories and agreement statistics.
+### 2. **LearnedFlip & DiscreteRotation**
 
----
+These layers help the model learn symmetry-invariant representations. They decide whether to mirror, rotate, or ignore.
 
-## 📊 Evaluation & Logging
+### 3. **PositionalEncoding2D**
 
-* Evaluation uses both validation and test grids (if available).
-* Results are saved to:
+Spatial awareness for grid cells, inspired by Transformers but adjusted for the 2D grid world.
 
-  * `submission.json` — final predictions
-  * `evaluation_logs.json` — detailed vote outcomes
+### 4. **LearnedColorPermutation**
 
-An analysis script (`debate_analysis.py`) provides:
+A layer that lets the model learn and normalize arbitrary color encodings (because ARC doesn’t believe in consistent palettes).
 
-* Per-model win counts
-* Similarity and diversity statistics
-* Round dynamics for each task
+### 5. **AttentionOverMemory**
+
+A light-touch attention mechanism over feature maps that boosts local reasoning. The model's equivalent of squinting.
+
+### 6. **Presence Head**
+
+A classifier that predicts where objects should exist. Optional, but cool.
 
 ---
 
-## 📅 Timeline & Constraints
+## 🔁 Workflow Per Task
 
-* The pipeline supports time-based halting (e.g., 4h training budget)
-* Per-task time tracking ensures fairness across tasks
-* Resumable execution through persistent logging
+Each task in the ARC dataset is treated independently. The process goes like this:
 
----
+1. **Preprocess**: One-hot encode input and output grids.
+2. **Initialize Model**: Fresh `SimuV1` instance.
+3. **Train**: Fast convergence (5-20 cycles) using `EarlyStopping`.
+4. **Predict**: Apply the trained model to test input.
+5. **Debug**: Visualize input/prediction pair.
 
-## ⚡ How to Run
-
-```bash
-python main_a.py  # uses diverse models (A to E)
-python main.py     # uses 5 identical SageAxiom models
-```
-
-All output files will be placed in the `results/` folder.
+This cycle is repeated per task. There is no cross-task memory. Each task is a blank slate.
 
 ---
 
-## 🚪 Contributions
+## 🧠 Design Philosophy
 
-Currently developed by one over-caffeinated mortal with a GPU and ambition.
-Feel free to fork or suggest improvements via issues or pull requests.
+SimuV1 isn't about generalization. It's about perfection in microcosms. Each task is a world. Each training cycle is rebirth. Each prediction is an act of localized enlightenment.
 
 ---
 
-## 🌟 License
+## ⚠️ Known Challenges
 
-CC BY-ND 4.0
+* Tasks with dynamic or mismatched input/output shapes may break the rigid model layout.
+* ARC tasks expecting complex symbolic logic may require auxiliary modules.
+* Continual learning not supported. Intentionally. Let it forget.
+
+---
+
+## 🧪 For Researchers
+
+SimuV1 is ideal for studying:
+
+* Visual abstraction
+* Neural symmetry learning
+* Local pattern cognition
+* Gridworld inductive bias exploitation
+
+Feel free to fork, mutate, or turn this into a GPU-hungry fever dream.
+
+---
+
+## 📬 Contact
+
+For feedback, contributions, or existential revelations, open an issue or scream into a quantized void near you.
+
+---
+
+> "SimuV1 doesn't see the world. It replicates what it remembers never forgetting."
+
+---
+
+**Return to the [[SimuV1 GitHub Repository](https://github.com/gnai-creator/SimuV1)](https://github.com/gnai-creator/SimuV1)**
