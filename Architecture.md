@@ -1,108 +1,94 @@
-# SageAxiom-ARC-Solver Architecture
+# SimuV1 Architecture
 
-The SageAxiom-ARC-Solver is designed to address the Abstraction and Reasoning Corpus (ARC) challenge by training and evaluating a set of deep learning models on a variety of visual reasoning tasks. It leverages modular components and ensemble strategies to maximize task generalization.
-
-## Overview
-
-The solver operates in two main phases:
-
-1. **Training Phase**: Multiple models are trained independently per task.
-2. **Inference Phase**: Trained models participate in a voting-based consensus mechanism ("debate") to produce final outputs.
+Welcome to the architecture breakdown of **SimuV1**, the cortex-inspired visual pattern machine that tackles ARC tasks like a monk solving puzzles through divine tiling.
 
 ---
 
-## Core Modules
+## 🏗️ Architectural Summary
 
-### 1. `main.py`
-
-Orchestrates training and evaluation. It handles dataset loading, model training, saving/loading, and dispatching models to the debate mechanism for final predictions.
-
-### 2. `sage_debate_loop.py`
-
-Implements the multi-model consensus process. Each model proposes a solution, and a majority vote determines the output. If no consensus is reached, further rounds are executed up to a defined limit.
-
-### 3. `core_*.py`
-
-Defines different architectures:
-
-* `core_a.py`: Full SageAxiom model with all advanced modules.
-* `core_b.py` to `core_e.py`: Variants with selectively included components.
-
-### 4. `neural_blocks.py`
-
-Contains modular building blocks such as:
-
-* LearnedRotation
-* PositionalEncoding2D
-* EnhancedEncoder
-* AttentionOverMemory
-* OutputRefinement
-
-### 5. `metrics_utils.py`
-
-Provides visualization and diagnostic tools:
-
-* Confusion matrices
-* Training curves
-* Prediction visual debugging
-
-### 6. `losses.py`
-
-Includes a masked sparse categorical loss tailored for grid-based classification tasks.
-
-### 7. `runtime_utils.py`
-
-Offers logging, timing, and tensor shaping utilities to streamline execution.
+SimuV1 is built on a compositional hierarchy of convolutional, symbolic, and attention-based modules. Each component is hand-picked to reflect how visual cognition might emerge in a digital organism with a mild obsession for symmetry and color consistency.
 
 ---
 
-## Data Handling
+## 📐 Layer Breakdown
 
-Each ARC task contains a set of input-output grid pairs. These are processed into tensors, padded to a uniform shape, and converted into one-hot encoded representations with a fixed vocabulary size.
+### 1. **Input Layer**
+
+* Shape: `(None, None, 10)`
+* Accepts one-hot encoded grids with 10 channels (color classes).
+* Flexible height/width to support non-square grids.
+
+### 2. **Learned Flip and Rotation Layers**
+
+* `LearnedFlip`: Learns whether input should be mirrored on horizontal/vertical axes.
+* `DiscreteRotation`: Applies learned discrete rotations (0, 90, 180, 270 degrees).
+* Purpose: Normalize orientation so the model can reason consistently.
+
+### 3. **Color Normalization Layer**
+
+* `LearnedColorPermutation`: Learns an optimal reordering of color channels.
+* Uses orthogonality regularization to discourage trivial identity mappings.
+
+### 4. **Spatial Positional Encoding**
+
+* `PositionalEncoding2D`: Adds (H, W) location embeddings to the feature map.
+* Inspired by Transformer positional encodings but adapted for grids.
+
+### 5. **Fractal Convolutional Backbone**
+
+* Core of SimuV1.
+* Comprised of one or more `FractalBlock` layers:
+
+  * Convolutional stacks with 3x3 and 5x5 kernels.
+  * Residual connections.
+  * Optional bottleneck compression.
+* Purpose: Deep local-context understanding and shape abstraction.
+
+### 6. **Global Attention Block**
+
+* `AttentionOverMemory`: Lightweight attention over the spatial memory state.
+* Helps the model identify important zones across the grid.
+* Analogous to high-level feature focusing.
+
+### 7. **Presence Head** *(optional)*
+
+* Classifies whether objects are "present" at each grid location.
+* Useful for sparse prediction or learning occupancy heuristics.
+
+### 8. **Output Layer**
+
+* 1x1 convolution to reduce to class logits.
+* Output shape: `(H, W, 10)`
+* Softmax used post hoc for evaluation.
 
 ---
 
-## Model Training Strategy
+## 🔁 Functional Flow
 
-* Up to 5 models are trained per task (configurable).
-* Each model is allowed a bounded time to train.
-* Early stopping and learning rate scheduling are used to optimize convergence.
-* If a model already exists on disk, it is loaded instead of retrained.
-
----
-
-## Debate Mechanism
-
-The conversational loop handles inference:
-
-* Multiple models vote on a prediction.
-* Voting continues until a majority is reached.
-* The result is logged and saved for each task.
-
-This mechanism allows exploiting the diversity of model variants for better generalization across ARC task formats.
+```
+Input Grid (One-hot) --> Flip/Rotate --> Color Permute --> Positional Encoding -->
+FractalBlock(s) --> AttentionOverMemory --> Output Convolution --> Class Logits
+```
 
 ---
 
-## Evaluation
+## 🧠 Design Principles
 
-The solver tracks:
-
-* Training accuracy per task
-* Final prediction correctness via majority voting
-* Aggregated model performance
-
-Evaluation logs are saved for further analysis.
+* **Modularity**: Each component is swappable and interpretable.
+* **Biologically Inspired**: Early vision = local context; higher vision = attention.
+* **Task Isolation**: Entire network is trained per task. No weight sharing.
+* **Pattern Bias**: Every module is engineered for grid reasoning, not raw images.
 
 ---
 
-## Extensibility
+## 📎 Note on Generalization
 
-The architecture is designed to be modular:
-
-* Additional models can be introduced by defining new `core_*.py` files.
-* The debate logic can be adapted to alternate consensus strategies.
-* New visualization or loss functions can be plugged in easily.
+SimuV1 is not designed for multi-task or continual learning. Its architecture assumes a blank mental canvas per task. This design constraint simplifies symbolic overfitting and encourages ultra-precise solutions.
 
 ---
 
-This architecture enables systematic experimentation with model variation and ensemble behavior to tackle the ARC challenge effectively.
+> SimuV1 doesn't adapt. It reincarnates. New task, new birth. Always reborn, never reused.
+
+---
+
+Return to the [[SimuV1 Wiki](https://github.com/gnai-creator/SimuV1/wiki)](https://github.com/gnai-creator/SimuV1/wiki)
